@@ -422,12 +422,12 @@ canvas:active {
   z-index: 4;
   pointer-events: none;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
   width: 356px;
   display: flex;
   position: absolute;
-  top: 84px;
-  bottom: 48px;
+  top: 80px;
+  bottom: 16px;
 }
 
 .left-column > * {
@@ -674,7 +674,7 @@ h1 {
 .inspector {
   right: var(--left-edge);
   width: 316px;
-  max-height: calc(100% - 140px);
+  max-height: calc(100% - 104px);
   z-index: 6;
   background: var(--panel-glass);
   border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
@@ -1004,7 +1004,7 @@ input[type="range"]::-moz-range-thumb {
 
 .mobile-bar {
   position: absolute;
-  bottom: 40px;
+  bottom: 16px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 5;

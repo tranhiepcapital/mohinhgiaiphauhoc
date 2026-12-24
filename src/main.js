@@ -401,7 +401,6 @@ function ganGiaoDien(atlas, store) {
   // Điều khiển tách lớp, diễn hoạt và góc nhìn máy quay
   const explodeSlider = $('#explode');
   const explodeOutput = $('#explode-value');
-  const statusText = $('#status');
   const tourBtn = $('#tour');
   const tourText = $('#tour-text');
   const tourIcon = $('#tour-icon');
@@ -453,15 +452,11 @@ function ganGiaoDien(atlas, store) {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
       else await app.requestFullscreen();
-    } catch {
-      statusText.textContent = 'Trình duyệt không hỗ trợ chế độ toàn màn hình tại đây';
-    }
+    } catch {}
   });
 
-  // Hộp thoại giới thiệu & lưu ý
+  // Hộp thoại giới thiệu & lưu ý (phím Esc đóng nếu đang mở)
   const aboutDialog = $('#about-dialog');
-  const moGioiThieu = () => aboutDialog.showModal();
-  $('#credits').addEventListener('click', moGioiThieu);
   $('.dialog-close').addEventListener('click', () => aboutDialog.close());
   aboutDialog.addEventListener('click', (e) => {
     if (e.target !== aboutDialog) return;
@@ -537,9 +532,9 @@ function ganGiaoDien(atlas, store) {
     const isMobile = window.innerWidth <= 800;
     const isTablet = window.innerWidth <= 1180;
     const insets = isMobile
-      ? { left: 12, right: 12, top: 110, bottom: 96 }
-      : { left: isTablet ? 300 : 400, right: 36, top: 76, bottom: 52 };
-    viewer?.setComposition(isMobile ? 0 : 0.085, isMobile ? 0.01 : 0.015, insets);
+      ? { left: 12, right: 12, top: 106, bottom: 72 }
+      : { left: isTablet ? 300 : 400, right: 36, top: 76, bottom: 20 };
+    viewer?.setComposition(isMobile ? 0 : 0.085, isMobile ? 0.01 : 0.01, insets);
   };
   window.addEventListener('resize', capNhatBoCuc);
 
@@ -612,21 +607,6 @@ function ganGiaoDien(atlas, store) {
     if (next.loaded !== prev.loaded || next.ready !== prev.ready || next.error !== prev.error) {
       capNhatTienTrinhTai(next);
     }
-
-    const pctInt = Math.round(next.explode * 100);
-    statusText.textContent = next.ready
-      ? next.isolate && next.selectionTitle
-        ? `Đang cô lập: ${next.selectionTitle}`
-        : next.tour
-          ? 'Đang diễn hoạt tách lớp'
-          : pctInt >= 99
-            ? 'Đã trải phẳng toàn bộ mảnh'
-            : pctInt > 0
-              ? `Đang tách lớp ${pctInt}%`
-              : next.selectionTitle
-                ? `Đang chọn: ${next.selectionTitle}`
-                : 'Sẵn sàng khám phá'
-      : `Đang lắp ghép ${dinhDangSo(atlas.parts.length)} mảnh`;
   };
 
   store.subscribe(dongBoGiaoDien);
