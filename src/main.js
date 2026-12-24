@@ -458,10 +458,9 @@ function ganGiaoDien(atlas, store) {
     }
   });
 
-  // Hộp thoại giới thiệu
+  // Hộp thoại giới thiệu & lưu ý
   const aboutDialog = $('#about-dialog');
   const moGioiThieu = () => aboutDialog.showModal();
-  $('#about').addEventListener('click', moGioiThieu);
   $('#credits').addEventListener('click', moGioiThieu);
   $('.dialog-close').addEventListener('click', () => aboutDialog.close());
   aboutDialog.addEventListener('click', (e) => {
