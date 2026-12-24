@@ -689,3 +689,10 @@ async function khoiChay() {
 }
 
 khoiChay();
+
+// Đăng ký Service Worker chuẩn PWA để cài đặt lên màn hình chính và tải nhanh bộ nhớ đệm
+if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
