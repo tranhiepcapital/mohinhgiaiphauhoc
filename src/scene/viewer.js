@@ -458,7 +458,7 @@ void main() {
 export class TrinhXemGiaiPhau3D {
   constructor(options) {
     this.options = options;
-    const { canvas, atlas, store, callbacks, theme = 'light' } = options;
+    const { canvas, atlas, store, callbacks, theme = 'dark' } = options;
 
     try {
       this.renderer = new THREE.WebGLRenderer({

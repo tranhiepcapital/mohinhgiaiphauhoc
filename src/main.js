@@ -656,7 +656,7 @@ async function khoiChay() {
   if (!canvas) throw new Error('Không tìm thấy khung đồ họa 3D.');
   const store = taoKhoTrangThai(TRANG_THAI_MAC_DINH);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const theme = document.documentElement.dataset.theme || 'light';
+  const theme = document.documentElement.dataset.theme || 'dark';
 
   let atlas;
   try {
