@@ -1,0 +1,25 @@
+# Quy tắc bộ nhớ đệm biên (Edge Cache) và trình duyệt trên Cloudflare Pages cho Mô Hình Giải Phẫu Học 3D
+
+/models/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/tai-nguyen/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/icons/*
+  Cache-Control: public, max-age=604800
+
+/brand.svg
+  Cache-Control: public, max-age=604800
+
+/manifest.webmanifest
+  Cache-Control: public, max-age=3600
+
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
