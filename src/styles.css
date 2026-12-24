@@ -674,7 +674,7 @@ h1 {
 .inspector {
   right: var(--left-edge);
   width: 316px;
-  max-height: calc(100% - var(--dock-height) - 140px);
+  max-height: calc(100% - 140px);
   z-index: 6;
   background: var(--panel-glass);
   border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
@@ -851,40 +851,34 @@ h1 {
   box-shadow: var(--inset);
 }
 
-/* Thanh điều khiển phía dưới */
-.dock {
-  z-index: 5;
-  align-items: flex-end;
-  gap: 12px;
-  width: min(720px, 56vw);
+/* Hai cụm điều khiển gộp gọn bên trong bảng chính */
+.panel-controls {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
   display: flex;
-  position: absolute;
-  bottom: 46px;
-  left: 50%;
-  transform: translate(-36%);
+  flex-direction: column;
+  gap: 10px;
+  flex: none;
 }
 
 .explode-panel {
-  background: var(--panel-glass);
-  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  border-radius: 20px;
-  flex: 1;
-  padding: 15px 20px 14px;
-  box-shadow: var(--shadow);
+  background: var(--bg);
+  box-shadow: var(--inset);
+  border-radius: 14px;
+  padding: 11px 13px 10px;
 }
 
 .explode-head {
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 9px;
   display: flex;
 }
 
 .explode-head label {
   color: var(--ink);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -892,48 +886,48 @@ output {
   font-family: var(--mono);
   color: var(--teal);
   font-weight: 700;
-  font-size: 18px;
+  font-size: 14px;
   line-height: 1;
-  padding: 4px 10px;
-  border-radius: 9px;
-  background: var(--bg);
-  box-shadow: var(--inset);
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--raised);
 }
 
 output span {
   color: var(--muted);
   margin-left: 2px;
-  font-size: 11px;
+  font-size: 10.5px;
 }
 
 input[type="range"] {
   appearance: none;
   cursor: ew-resize;
-  background: linear-gradient(to right, var(--teal) var(--progress, 0%), var(--bg) var(--progress, 0%));
+  background: linear-gradient(to right, var(--teal) var(--progress, 0%), var(--panel) var(--progress, 0%));
   box-shadow: var(--inset);
   border-radius: 99px;
   width: 100%;
-  height: 7px;
-  margin: 0 0 11px;
+  height: 6px;
+  margin: 0 0 9px;
   display: block;
 }
 
 input[type="range"]::-webkit-slider-thumb {
   appearance: none;
   background: var(--teal);
-  border: 3px solid var(--panel);
+  border: 2.5px solid var(--panel);
   border-radius: 50%;
-  width: 20px;
-  height: 20px;
+  width: 17px;
+  height: 17px;
   box-shadow: var(--raised);
 }
 
 input[type="range"]::-moz-range-thumb {
   background: var(--teal);
-  border: 3px solid var(--panel);
+  border: 2.5px solid var(--panel);
   border-radius: 50%;
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   box-shadow: var(--raised);
 }
 
@@ -944,7 +938,7 @@ input[type="range"]::-moz-range-thumb {
 
 .range-ends button {
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   transition: color 0.2s;
 }
@@ -958,25 +952,23 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .camera-controls {
-  background: var(--panel-glass);
-  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  border-radius: 18px;
-  box-shadow: var(--shadow);
+  background: var(--bg);
+  box-shadow: var(--inset);
+  border-radius: 14px;
   align-items: center;
+  justify-content: space-between;
   gap: 4px;
-  padding: 7px;
+  padding: 5px 6px;
   display: flex;
 }
 
 .camera-controls button {
-  width: 34px;
-  height: 34px;
+  flex: 1;
+  height: 31px;
   color: var(--muted);
   background: var(--panel);
   box-shadow: var(--raised);
-  border-radius: 11px;
+  border-radius: 9px;
   font-size: 12px;
   font-weight: 700;
   transition: color 0.2s, box-shadow 0.2s;
@@ -1000,14 +992,22 @@ input[type="range"]::-moz-range-thumb {
 .camera-controls i {
   background: var(--line);
   width: 1px;
-  height: 18px;
-  margin: 0 3px;
+  height: 16px;
+  margin: 0 2px;
+  flex: none;
 }
 
 #rotate,
-#reset,
-#fullscreen {
-  font-size: 16px;
+#reset {
+  font-size: 15px;
+}
+
+.mobile-bar {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
 }
 
 /* Chân trang */
@@ -1263,7 +1263,7 @@ dialog p {
     --left-edge: 20px;
   }
   .left-column {
-    width: 260px;
+    width: 276px;
   }
   .system-list {
     grid-template-columns: 1fr;
@@ -1274,18 +1274,6 @@ dialog p {
   }
   .brand-text strong {
     font-size: 13.5px;
-  }
-  .dock {
-    width: min(500px, calc(100vw - 310px));
-    left: auto;
-    right: var(--left-edge);
-    transform: none;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-  .explode-panel {
-    width: 100%;
-    flex: none;
   }
   .inspector {
     width: 286px;
@@ -1299,7 +1287,7 @@ dialog p {
 @media (max-width: 800px) {
   :root {
     --left-edge: 14px;
-    --dock-height: 152px;
+    --dock-height: 86px;
   }
   .mobile-only {
     display: inline-flex;
@@ -1314,6 +1302,9 @@ dialog p {
   }
   .brand-text {
     display: none;
+  }
+  .top-actions {
+    gap: 7px;
   }
   .pill-button {
     padding: 0 11px;
@@ -1346,6 +1337,10 @@ dialog p {
     bottom: auto;
     right: var(--left-edge);
     gap: 0;
+    z-index: 12;
+  }
+  .icon-button.mobile-only {
+    display: grid;
   }
   h1 {
     font-size: 24px;
@@ -1364,8 +1359,8 @@ dialog p {
   .systems {
     z-index: 12;
     border-radius: 22px 22px 0 0;
-    max-height: 72vh;
-    padding: 18px 16px 24px;
+    max-height: 78vh;
+    padding: 18px 16px 22px;
     transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
     position: fixed;
     bottom: 0;
@@ -1388,7 +1383,7 @@ dialog p {
     right: 12px;
     bottom: calc(var(--dock-height) + 8px);
     width: auto;
-    max-height: 46vh;
+    max-height: 48vh;
     padding: 16px;
     animation-name: inspector-up;
   }
@@ -1405,44 +1400,16 @@ dialog p {
   .inspector h2 {
     font-size: 18px;
   }
-  .dock {
-    flex-wrap: wrap;
-    gap: 8px;
-    width: auto;
-    bottom: 36px;
-    left: 12px;
-    right: 12px;
-    transform: none;
-  }
   .dock-systems {
     background: var(--panel);
-    box-shadow: var(--raised);
+    box-shadow: var(--shadow);
+    border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
     color: var(--ink);
     border-radius: 14px;
-    order: 1;
-    padding: 9px 14px;
+    padding: 10px 18px;
     font-size: 12.5px;
     font-weight: 700;
-  }
-  .camera-controls {
-    order: 2;
-    margin-left: auto;
-    padding: 5px;
-  }
-  .camera-controls button {
-    width: 30px;
-    height: 30px;
-  }
-  .explode-panel {
-    order: 3;
-    width: 100%;
-    padding: 12px 15px;
-  }
-  .explode-head {
-    margin-bottom: 10px;
-  }
-  output {
-    font-size: 16px;
+    white-space: nowrap;
   }
   .foot {
     justify-content: center;

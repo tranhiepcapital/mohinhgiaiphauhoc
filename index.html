@@ -42,6 +42,9 @@
     </form>
 
     <div class="top-actions">
+      <button id="fullscreen" class="square-button" type="button" title="Toàn màn hình" aria-label="Toàn màn hình">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+      </button>
       <button id="theme-toggle" class="square-button" type="button" aria-label="Đổi nền sáng hoặc tối" aria-pressed="false" title="Đổi nền sáng, tối">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8.5 8.5 0 1 1 10 4a7 7 0 0 0 10 10z"></path></svg>
       </button>
@@ -68,6 +71,30 @@
       </div>
       <div class="presets" id="presets" role="group" aria-label="Chế độ xem nhanh"></div>
       <ul class="system-list" id="system-list"></ul>
+
+      <div class="panel-controls">
+        <section class="explode-panel" aria-label="Điều khiển tách lớp">
+          <div class="explode-head">
+            <label for="explode">Tách rời các lớp cơ thể</label>
+            <output id="explode-value" for="explode">0<span>%</span></output>
+          </div>
+          <input id="explode" type="range" min="0" max="100" step="0.1" value="0" aria-label="Mức độ tách rời các lớp cơ thể">
+          <div class="range-ends">
+            <button id="assemble" type="button">Nguyên khối</button>
+            <button id="scatter" type="button">Trải phẳng toàn bộ</button>
+          </div>
+        </section>
+
+        <nav class="camera-controls" aria-label="Góc nhìn máy quay">
+          <button type="button" data-view="three-quarter" title="Góc nhìn ba phần tư" aria-label="Góc nhìn ba phần tư" aria-pressed="true">¾</button>
+          <button type="button" data-view="front" title="Góc nhìn chính diện" aria-label="Góc nhìn chính diện">T</button>
+          <button type="button" data-view="side" title="Góc nhìn bên hông" aria-label="Góc nhìn bên hông">N</button>
+          <button type="button" data-view="back" title="Góc nhìn phía sau" aria-label="Góc nhìn phía sau">S</button>
+          <i></i>
+          <button id="rotate" type="button" title="Tự động xoay chậm" aria-label="Tự động xoay chậm" aria-pressed="false">⟳</button>
+          <button id="reset" type="button" title="Đặt lại toàn bộ" aria-label="Đặt lại toàn bộ">⌖</button>
+        </nav>
+      </div>
     </aside>
   </div>
 
@@ -93,29 +120,8 @@
     </div>
   </aside>
 
-  <div class="dock">
-    <button id="open-systems" class="dock-systems mobile-only" type="button">Hệ cơ quan</button>
-    <section class="explode-panel" aria-label="Điều khiển tách lớp">
-      <div class="explode-head">
-        <label for="explode">Tách rời các lớp cơ thể</label>
-        <output id="explode-value" for="explode">0<span>%</span></output>
-      </div>
-      <input id="explode" type="range" min="0" max="100" step="0.1" value="0" aria-label="Mức độ tách rời các lớp cơ thể">
-      <div class="range-ends">
-        <button id="assemble" type="button">Nguyên khối</button>
-        <button id="scatter" type="button">Trải phẳng toàn bộ</button>
-      </div>
-    </section>
-    <nav class="camera-controls" aria-label="Góc nhìn máy quay">
-      <button type="button" data-view="three-quarter" title="Góc nhìn ba phần tư" aria-label="Góc nhìn ba phần tư" aria-pressed="true">¾</button>
-      <button type="button" data-view="front" title="Góc nhìn chính diện" aria-label="Góc nhìn chính diện">T</button>
-      <button type="button" data-view="side" title="Góc nhìn bên hông" aria-label="Góc nhìn bên hông">N</button>
-      <button type="button" data-view="back" title="Góc nhìn phía sau" aria-label="Góc nhìn phía sau">S</button>
-      <i></i>
-      <button id="rotate" type="button" title="Tự động xoay chậm" aria-label="Tự động xoay chậm" aria-pressed="false">⟳</button>
-      <button id="reset" type="button" title="Đặt lại toàn bộ" aria-label="Đặt lại toàn bộ">⌖</button>
-      <button id="fullscreen" type="button" title="Toàn màn hình" aria-label="Toàn màn hình">⛶</button>
-    </nav>
+  <div class="mobile-bar mobile-only">
+    <button id="open-systems" class="dock-systems" type="button">Hệ cơ quan &amp; Điều khiển</button>
   </div>
 
   <footer class="foot">

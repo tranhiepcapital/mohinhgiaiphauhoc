@@ -538,9 +538,9 @@ function ganGiaoDien(atlas, store) {
     const isMobile = window.innerWidth <= 800;
     const isTablet = window.innerWidth <= 1180;
     const insets = isMobile
-      ? { left: 12, right: 12, top: 118, bottom: 236 }
-      : { left: isTablet ? 310 : 410, right: 40, top: 84, bottom: 204 };
-    viewer?.setComposition(isMobile ? 0 : 0.07, isMobile ? 0.03 : 0.035, insets);
+      ? { left: 12, right: 12, top: 110, bottom: 96 }
+      : { left: isTablet ? 300 : 400, right: 36, top: 76, bottom: 52 };
+    viewer?.setComposition(isMobile ? 0 : 0.085, isMobile ? 0.01 : 0.015, insets);
   };
   window.addEventListener('resize', capNhatBoCuc);
 
