@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e0e5ec">
+<meta name="description" content="Mô Hình Giải Phẫu Học — Bản đồ giải phẫu 3D tương tác cơ thể nam giới trưởng thành với 2.234 mảnh cấu trúc có thể tách lớp, tra cứu và khảo sát chi tiết.">
+<title>Mô Hình Giải Phẫu Học — Giải phẫu 3D tương tác</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem('koh.theme')||'light'</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e0e5ec'/%3E%3Ccircle cx='32' cy='21' r='8' fill='none' stroke='%23007a65' stroke-width='4.5'/%3E%3Cpath d='M18 35c4-3 24-3 28 0M32 33v18M23 53l9-10 9 10' fill='none' stroke='%23007a65' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+  <div id="viewport">
+    <canvas id="scene" aria-label="Mô hình giải phẫu 3D nam giới trưởng thành. Kéo để xoay, cuộn để thu phóng, nhấn vào từng mảnh để xem chi tiết."></canvas>
+    <div id="hover-label" class="hover-label" role="tooltip" hidden></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Trang chủ Mô Hình Giải Phẫu Học">
+      <span class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="5.5" r="2.5"></circle>
+          <path d="M6.5 11.5c2.2-1.2 8.8-1.2 11 0M12 10.8v6.2M8.5 21l3.5-4 3.5 4"></path>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>Mô Hình Giải Phẫu Học</strong>
+        <em>3D</em>
+      </span>
+    </a>
+
+    <form class="search" role="search" autocomplete="off">
+      <label class="visually-hidden" for="search">Tìm cấu trúc giải phẫu</label>
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="search" type="search" placeholder="Tìm cấu trúc: tim, xương đùi, động mạch chủ..." spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+      <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+    </form>
+
+    <div class="top-actions">
+      <button id="theme-toggle" class="square-button" type="button" aria-label="Đổi nền sáng hoặc tối" aria-pressed="false" title="Đổi nền sáng, tối">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8.5 8.5 0 1 1 10 4a7 7 0 0 0 10 10z"></path></svg>
+      </button>
+      <button id="about" class="pill-button" type="button">Giới thiệu</button>
+    </div>
+  </header>
+
+  <div class="left-column">
+    <section class="intro">
+      <h1>Cơ thể nam giới,<br>mở từng lớp.</h1>
+      <p class="lede">2.234 mảnh giải phẫu thực tế thuộc 15 hệ cơ quan, sẵn sàng tách lớp, tra cứu và khảo sát chi tiết.</p>
+      <button id="tour" class="tour-button" type="button">
+        <span id="tour-icon" aria-hidden="true">▷</span>
+        <span id="tour-text">Xem diễn hoạt tách lớp</span>
+        <span class="tour-time">12 giây</span>
+      </button>
+    </section>
+
+    <aside class="systems" id="systems" aria-label="Các hệ cơ quan">
+      <div class="systems-head">
+        <h2>Hệ cơ quan</h2>
+        <button id="close-systems" class="icon-button mobile-only" type="button" aria-label="Đóng danh sách hệ cơ quan">×</button>
+        <span id="visible-count" class="visible-count">2.234 / 2.234 mảnh</span>
+      </div>
+      <div class="presets" id="presets" role="group" aria-label="Chế độ xem nhanh"></div>
+      <ul class="system-list" id="system-list"></ul>
+    </aside>
+  </div>
+
+  <aside id="inspector" class="inspector" aria-label="Chi tiết cấu trúc đang chọn" hidden>
+    <button id="close-inspector" class="icon-button" type="button" aria-label="Đóng bảng chi tiết">×</button>
+    <span class="inspector-system" id="inspector-system"><i class="dot"></i><span></span></span>
+    <h2 id="inspector-name"></h2>
+    <div class="inspector-scroll">
+      <p id="inspector-text"></p>
+      <p id="inspector-note" class="inspector-note" hidden>Mô tả tổng quát của hệ cơ quan. Cấu trúc này chưa có ghi chú chuyên biệt.</p>
+      <dl class="inspector-meta">
+        <div><dt>Mã danh pháp</dt><dd id="inspector-ref"></dd></div>
+        <div><dt>Số mảnh</dt><dd id="inspector-count"></dd></div>
+      </dl>
+      <div id="inspector-members-wrap" hidden>
+        <h3>Các mảnh cấu thành</h3>
+        <ul id="inspector-members" class="members"></ul>
+      </div>
+    </div>
+    <div class="inspector-actions">
+      <button id="isolate" class="primary-button" type="button">Cô lập cấu trúc này</button>
+      <button id="clear-selection" class="text-button" type="button">Bỏ chọn</button>
+    </div>
+  </aside>
+
+  <div class="dock">
+    <button id="open-systems" class="dock-systems mobile-only" type="button">Hệ cơ quan</button>
+    <section class="explode-panel" aria-label="Điều khiển tách lớp">
+      <div class="explode-head">
+        <label for="explode">Tách rời các lớp cơ thể</label>
+        <output id="explode-value" for="explode">0<span>%</span></output>
+      </div>
+      <input id="explode" type="range" min="0" max="100" step="0.1" value="0" aria-label="Mức độ tách rời các lớp cơ thể">
+      <div class="range-ends">
+        <button id="assemble" type="button">Nguyên khối</button>
+        <button id="scatter" type="button">Trải phẳng toàn bộ</button>
+      </div>
+    </section>
+    <nav class="camera-controls" aria-label="Góc nhìn máy quay">
+      <button type="button" data-view="three-quarter" title="Góc nhìn ba phần tư" aria-label="Góc nhìn ba phần tư" aria-pressed="true">¾</button>
+      <button type="button" data-view="front" title="Góc nhìn chính diện" aria-label="Góc nhìn chính diện">T</button>
+      <button type="button" data-view="side" title="Góc nhìn bên hông" aria-label="Góc nhìn bên hông">N</button>
+      <button type="button" data-view="back" title="Góc nhìn phía sau" aria-label="Góc nhìn phía sau">S</button>
+      <i></i>
+      <button id="rotate" type="button" title="Tự động xoay chậm" aria-label="Tự động xoay chậm" aria-pressed="false">⟳</button>
+      <button id="reset" type="button" title="Đặt lại toàn bộ" aria-label="Đặt lại toàn bộ">⌖</button>
+      <button id="fullscreen" type="button" title="Toàn màn hình" aria-label="Toàn màn hình">⛶</button>
+    </nav>
+  </div>
+
+  <footer class="foot">
+    <span class="status"><i class="status-dot"></i><span id="status">Đang lắp ghép 2.234 mảnh</span></span>
+    <span class="hint">Kéo để xoay, cuộn để thu phóng, nhấn vào từng mảnh để xem chi tiết.</span>
+    <button id="credits" class="text-button" type="button">Thông tin &amp; lưu ý</button>
+  </footer>
+
+  <div id="loading" role="status">
+    <span class="loading-mark">Mô Hình Giải Phẫu Học</span>
+    <p id="loading-title">Đang dựng mô hình cơ thể 3D</p>
+    <div class="loading-track"><i id="loading-bar"></i></div>
+    <small id="loading-detail">Đang tải 2.234 mảnh cấu trúc</small>
+    <button id="reload" class="pill-button" type="button" hidden>Tải lại trình xem</button>
+  </div>
+
+  <dialog id="about-dialog" aria-labelledby="about-title">
+    <button class="dialog-close icon-button" type="button" aria-label="Đóng hộp thoại">×</button>
+    <span class="dialog-mark">Mô Hình Giải Phẫu Học · 3D</span>
+    <h2 id="about-title">Cơ thể người, hiển lộ từng lớp.</h2>
+    <p>Ứng dụng khảo sát giải phẫu 3D tương tác dành cho cơ thể nam giới trưởng thành: gồm 2.234 mảnh hình học độc lập thuộc 15 hệ cơ quan và 3.432 cấu trúc có thể tra cứu nhanh bằng tiếng Việt (có dấu hoặc không dấu). Bạn có thể kéo thanh trượt để tách lớp, bật/tắt từng hệ và nhấn trực tiếp vào từng bộ phận để đọc mô tả.</p>
+    <p>Hình học 3D được tối ưu hóa cho trình duyệt từ dữ liệu giải phẫu thực tế. Màu sắc, cách phân nhóm và phần giải thích ngắn được biên soạn phục vụ mục đích học tập và khám phá.</p>
+    <div class="dialog-controls">
+      <span>Kéo chuột<b>Xoay mô hình</b></span>
+      <span>Cuộn / chụm tay<b>Thu phóng</b></span>
+      <span>Nhấn vào mảnh<b>Xem chi tiết</b></span>
+      <span>Phím gạch chéo (/)<b>Tìm kiếm nhanh</b></span>
+    </div>
+    <h3>Lưu ý độ chính xác</h3>
+    <p class="dialog-source">Đây là mô hình giải phẫu phục vụ học tập và nghiên cứu nội bộ, không phải công cụ chẩn đoán lâm sàng hay hướng dẫn phẫu thuật y khoa, và không thể hiện mọi biến thể giải phẫu ở từng cá nhân.</p>
+  </dialog>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "giai-phau-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bản đồ giải phẫu 3D tương tác cơ thể nam giới trưởng thành — phiên bản thuần Việt",
+  "scripts": {
+    "dev": "vite --port 4173 --host",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --host"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
